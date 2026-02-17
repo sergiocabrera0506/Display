@@ -3,12 +3,12 @@ import { Camera, CheckCircle } from 'lucide-react';
 
 const galleryItems = [
   {
-    image: 'https://images.unsplash.com/photo-1580910051074-3eb694886f8b?auto=format&fit=crop&q=80&w=600',
+    image: 'https://images.unsplash.com/photo-1556656793-08538906a9f8?auto=format&fit=crop&q=80&w=600',
     title: 'Cambio de Pantalla iPhone',
     description: 'Pantalla OLED original restaurada',
   },
   {
-    image: 'https://images.unsplash.com/photo-1597673030062-0a0f1a801a31?auto=format&fit=crop&q=80&w=600',
+    image: 'https://images.unsplash.com/photo-1605236453806-6ff36851218e?auto=format&fit=crop&q=80&w=600',
     title: 'Reparación Samsung Galaxy',
     description: 'Reemplazo de batería y centro de carga',
   },
@@ -18,7 +18,7 @@ const galleryItems = [
     description: 'Limpieza interna y optimización',
   },
   {
-    image: 'https://images.unsplash.com/photo-1565849904461-04a58ad377e0?auto=format&fit=crop&q=80&w=600',
+    image: 'https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?auto=format&fit=crop&q=80&w=600',
     title: 'Recuperación de Datos',
     description: 'Rescate de información importante',
   },
