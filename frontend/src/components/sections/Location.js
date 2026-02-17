@@ -66,7 +66,7 @@ export default function Location() {
                 <h4 className="font-bold text-brand-blue text-lg">Horario de Atención</h4>
                 <p className="text-gray-600">Domingo a Jueves : 8:00 AM - 7:00 PM</p>
                 <p className="text-gray-600">Viernes : 8:00 AM - 4:00 PM</p>
-                <p className="text-gray-600">Sabado C: 8:00 AM - 4:00 PM</p>
+                <p className="text-gray-600">Sabado Cerrado</p>
               </div>
             </div>
 
