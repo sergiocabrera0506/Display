@@ -1,32 +1,57 @@
+/**
+ * ============================================
+ * SECCIÓN: PIE DE PÁGINA (FOOTER)
+ * ============================================
+ * 
+ * EDITAR AQUÍ:
+ * - Nombre del negocio: Línea 25
+ * - Descripción: Línea 28
+ * - Lista de servicios: Líneas 35-39
+ * - Número de teléfono: Línea 47
+ * - Ubicación: Línea 51
+ * - Horario: Línea 55
+ * 
+ * REDES SOCIALES:
+ * - Instagram: Línea 67 (href)
+ * - TikTok: Línea 78 (href)
+ * - Facebook: Línea 89 (href)
+ * - WhatsApp: Línea 100 (href - número sin +)
+ * 
+ * ============================================
+ */
+
 import { Smartphone, Phone, MapPin, Clock } from 'lucide-react';
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="bg-secondary py-16" data-testid="footer">
+    <footer className="bg-brand-light py-16" data-testid="footer">
       <div className="container mx-auto px-4 md:px-6">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
           <div className="flex flex-col gap-4">
             <a href="/" className="flex items-center gap-2" data-testid="footer-logo">
-              <div className="w-10 h-10 bg-primary rounded-xl flex items-center justify-center">
-                <Smartphone className="w-6 h-6 text-primary-foreground" />
+              <div className="w-10 h-10 bg-brand-blue rounded-xl flex items-center justify-center">
+                <Smartphone className="w-6 h-6 text-white" />
               </div>
-              <span className="text-2xl font-bold tracking-tight">Display</span>
+              {/* EDITAR: Nombre del negocio */}
+              <span className="text-2xl font-bold tracking-tight text-brand-blue">Display</span>
             </a>
-            <p className="text-muted-foreground text-sm">
+            {/* EDITAR: Descripción del negocio */}
+            <p className="text-gray-600 text-sm">
               Tu centro de confianza para reparación de celulares y accesorios premium en México.
             </p>
           </div>
 
           <div className="flex flex-col gap-4">
-            <h4 className="font-bold text-lg">Servicios</h4>
-            <ul className="space-y-2 text-sm text-muted-foreground">
-              <li><a href="#servicios" className="hover:text-foreground transition-colors">Cambio de Pantalla</a></li>
-              <li><a href="#servicios" className="hover:text-foreground transition-colors">Cambio de Batería</a></li>
-              <li><a href="#servicios" className="hover:text-foreground transition-colors">Centro de Carga</a></li>
-              <li><a href="#servicios" className="hover:text-foreground transition-colors">Cambio de Micrófono</a></li>
-              <li><a href="#servicios" className="hover:text-foreground transition-colors">Mantenimiento de Hardware</a></li>
+            <h4 className="font-bold text-lg text-brand-blue">Servicios</h4>
+            {/* EDITAR: Lista de servicios en el footer */}
+            <ul className="space-y-2 text-sm text-gray-600">
+              <li><a href="#servicios" className="hover:text-brand-blue transition-colors">Cambio de Pantalla</a></li>
+              <li><a href="#servicios" className="hover:text-brand-blue transition-colors">Cambio de Batería</a></li>
+              <li><a href="#servicios" className="hover:text-brand-blue transition-colors">Centro de Carga</a></li>
+              <li><a href="#servicios" className="hover:text-brand-blue transition-colors">Cambio de Micrófono</a></li>
+              <li><a href="#servicios" className="hover:text-brand-blue transition-colors">Mantenimiento de Hardware</a></li>
             </ul>
           </div>
 
