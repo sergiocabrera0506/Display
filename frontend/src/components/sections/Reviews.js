@@ -24,12 +24,12 @@ const reviews = [
 
 export default function Reviews() {
   return (
-    <section id="resenas" className="py-24 bg-primary/5" data-testid="reviews-section">
+    <section id="resenas" className="py-24 bg-brand-light" data-testid="reviews-section">
       <div className="container mx-auto px-4 md:px-6">
         <div className="flex flex-col items-center text-center gap-4 mb-16">
-          <h2 className="text-primary font-bold tracking-widest uppercase text-sm">Testimonios</h2>
-          <h3 className="text-4xl md:text-5xl font-bold" data-testid="reviews-title">Lo que dicen nuestros clientes</h3>
-          <p className="text-muted-foreground max-w-2xl">
+          <h2 className="text-brand-red font-bold tracking-widest uppercase text-sm">Testimonios</h2>
+          <h3 className="text-4xl md:text-5xl font-bold text-brand-blue" data-testid="reviews-title">Lo que dicen nuestros clientes</h3>
+          <p className="text-gray-600 max-w-2xl">
             La confianza se gana con cada tornillo ajustado y cada cliente sonriente.
           </p>
         </div>
@@ -42,18 +42,18 @@ export default function Reviews() {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ delay: index * 0.2 }}
-              className="bg-background p-8 rounded-[2.5rem] shadow-xl shadow-primary/5 border border-border relative group"
+              className="bg-white p-8 rounded-[2.5rem] shadow-xl shadow-brand-blue/5 border border-gray-200 relative group"
               data-testid={`review-card-${index}`}
             >
-              <Quote className="absolute top-8 right-8 w-10 h-10 text-primary/10 group-hover:text-primary/20 transition-colors" />
+              <Quote className="absolute top-8 right-8 w-10 h-10 text-brand-red/10 group-hover:text-brand-red/20 transition-colors" />
               
               <div className="flex gap-1 mb-6">
                 {[1, 2, 3, 4, 5].map((s) => (
-                  <Star key={s} className="w-4 h-4 fill-yellow-400 text-yellow-400" />
+                  <Star key={s} className="w-4 h-4 fill-brand-red text-brand-red" />
                 ))}
               </div>
               
-              <p className="text-muted-foreground leading-relaxed mb-8 italic">
+              <p className="text-gray-600 leading-relaxed mb-8 italic">
                 "{review.text}"
               </p>
               
@@ -64,24 +64,24 @@ export default function Reviews() {
                   className="w-14 h-14 rounded-2xl object-cover"
                 />
                 <div>
-                  <h4 className="font-bold">{review.name}</h4>
-                  <p className="text-xs text-primary font-bold">{review.role}</p>
+                  <h4 className="font-bold text-brand-blue">{review.name}</h4>
+                  <p className="text-xs text-brand-red font-bold">{review.role}</p>
                 </div>
               </div>
             </motion.div>
           ))}
         </div>
 
-        <div className="mt-20 bg-background/80 backdrop-blur-lg p-8 md:p-12 rounded-[3rem] flex flex-col md:flex-row items-center justify-between gap-8 text-center md:text-left border border-border">
+        <div className="mt-20 bg-white p-8 md:p-12 rounded-[3rem] flex flex-col md:flex-row items-center justify-between gap-8 text-center md:text-left border border-gray-200 shadow-lg">
           <div className="flex flex-col gap-2">
-            <h4 className="text-3xl font-bold italic">¿Eres nuestro próximo cliente feliz?</h4>
-            <p className="text-muted-foreground">Escríbenos ahora y recibe un diagnóstico gratuito hoy mismo.</p>
+            <h4 className="text-3xl font-bold italic text-brand-blue">¿Eres nuestro próximo cliente feliz?</h4>
+            <p className="text-gray-600">Escríbenos ahora y recibe un diagnóstico gratuito hoy mismo.</p>
           </div>
           <a
             href="https://wa.me/5214931420507"
             target="_blank"
             rel="noopener noreferrer"
-            className="bg-primary text-primary-foreground px-10 py-5 rounded-2xl font-bold text-xl shadow-2xl shadow-primary/40 hover:scale-105 active:scale-95 transition-all whitespace-nowrap"
+            className="bg-brand-red text-white px-10 py-5 rounded-2xl font-bold text-xl shadow-2xl shadow-brand-red/40 hover:scale-105 active:scale-95 transition-all whitespace-nowrap"
             data-testid="reviews-cta"
           >
             Hablar por WhatsApp
