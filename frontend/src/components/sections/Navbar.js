@@ -16,7 +16,6 @@ import { motion } from 'framer-motion';
 import { Phone, Wrench, ShoppingBag, Camera, Star, MapPin } from 'lucide-react';
 
 export default function Navbar() {
-  const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [activeLink, setActiveLink] = useState('');
 
