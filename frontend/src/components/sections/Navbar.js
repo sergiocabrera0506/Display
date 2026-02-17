@@ -12,8 +12,8 @@
  */
 
 import { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, Phone, Wrench, ShoppingBag, Camera, Star, MapPin } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { Phone, Wrench, ShoppingBag, Camera, Star, MapPin } from 'lucide-react';
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
