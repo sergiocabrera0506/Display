@@ -56,27 +56,34 @@ export default function Footer() {
           </div>
 
           <div className="flex flex-col gap-4">
-            <h4 className="font-bold text-lg">Contacto</h4>
-            <ul className="space-y-3 text-sm text-muted-foreground">
+            <h4 className="font-bold text-lg text-brand-blue">Contacto</h4>
+            {/* EDITAR: Información de contacto */}
+            <ul className="space-y-3 text-sm text-gray-600">
               <li className="flex items-center gap-2">
-                <Phone className="w-4 h-4 text-primary" />
-                <a href="tel:+5214931420507" className="hover:text-foreground transition-colors">+52 1 493 142 0507</a>
+                <Phone className="w-4 h-4 text-brand-red" />
+                {/* EDITAR: Número de teléfono */}
+                <a href="tel:+5214931420507" className="hover:text-brand-blue transition-colors">+52 1 493 142 0507</a>
               </li>
               <li className="flex items-center gap-2">
-                <MapPin className="w-4 h-4 text-primary" />
+                <MapPin className="w-4 h-4 text-brand-red" />
+                {/* EDITAR: Ubicación */}
                 <span>México</span>
               </li>
               <li className="flex items-center gap-2">
-                <Clock className="w-4 h-4 text-primary" />
+                <Clock className="w-4 h-4 text-brand-red" />
+                {/* EDITAR: Horario de atención */}
                 <span>Lun - Sáb: 9:00 - 19:00</span>
               </li>
             </ul>
           </div>
 
           <div className="flex flex-col gap-4">
-            <h4 className="font-bold text-lg">Síguenos</h4>
-            <p className="text-sm text-muted-foreground mb-2">Mantente al día con nuestras promociones y novedades.</p>
+            <h4 className="font-bold text-lg text-brand-blue">Síguenos</h4>
+            <p className="text-sm text-gray-600 mb-2">Mantente al día con nuestras promociones y novedades.</p>
+            {/* ========== REDES SOCIALES ========== */}
+            {/* EDITAR: Cambiar los href para poner tus redes sociales reales */}
             <div className="flex items-center gap-3" data-testid="social-icons">
+              {/* INSTAGRAM - EDITAR: href="https://www.instagram.com/tu_usuario" */}
               <a
                 href="https://www.instagram.com"
                 target="_blank"
