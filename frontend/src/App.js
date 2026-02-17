@@ -23,6 +23,7 @@ import Accessories from "./components/sections/Accessories";
 import Gallery from "./components/sections/Gallery";
 import Location from "./components/sections/Location";
 import Reviews from "./components/sections/Reviews";
+import Certificates from "./components/sections/Certificates";
 import Footer from "./components/sections/Footer";
 import Navbar from "./components/sections/Navbar";
 
@@ -49,6 +50,9 @@ function App() {
       
       {/* ========== TESTIMONIOS/RESEÑAS ========== */}
       <Reviews />
+      
+      {/* ========== CERTIFICADOS DE TÉCNICOS ========== */}
+      <Certificates />
       
       {/* ========== PIE DE PÁGINA ========== */}
       <Footer />
