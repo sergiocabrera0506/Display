@@ -81,12 +81,12 @@ export default function Gallery() {
           ))}
         </div>
 
-        <div className="mt-12 text-center">
+        <div className="mt-6 md:mt-12 text-center">
           <a
             href="https://wa.me/5214931420507"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 bg-primary text-primary-foreground px-8 py-4 rounded-2xl font-bold hover:opacity-90 transition-opacity"
+            className="inline-flex items-center gap-2 bg-primary text-primary-foreground px-6 py-3 md:px-8 md:py-4 rounded-xl md:rounded-2xl font-bold text-sm md:text-base hover:opacity-90 transition-opacity"
             data-testid="gallery-cta"
           >
             ¿Tienes un proyecto? Contáctanos
