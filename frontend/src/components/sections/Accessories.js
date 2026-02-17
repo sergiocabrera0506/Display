@@ -34,15 +34,11 @@ const products = [
 
 export default function Accessories() {
   return (
-    <section id="accesorios" className="py-24" data-testid="accessories-section">
+    <section id="accesorios" className="py-12" data-testid="accessories-section">
       <div className="container mx-auto px-4 md:px-6">
         <div className="flex flex-col md:flex-row justify-between items-end gap-8 mb-16">
           <div className="flex flex-col gap-4">
-            <h2 className="text-primary font-bold tracking-widest uppercase text-sm">Catálogo Premium</h2>
-            <h3 className="text-4xl md:text-5xl font-bold" data-testid="accessories-title">Accesorios de Élite</h3>
-            <p className="text-muted-foreground max-w-xl">
-              Complementa tu estilo con nuestra selección de gadgets y protección de alto nivel.
-            </p>
+            <h3 className="text-4xl md:text-5xl font-bold" data-testid="accessories-title">Accesorios</h3>
           </div>
           <a
             href="https://wa.me/5214931420507"

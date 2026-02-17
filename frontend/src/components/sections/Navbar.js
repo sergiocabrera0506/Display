@@ -63,24 +63,25 @@ export default function Navbar() {
       }`}
     >
       <div className="container mx-auto px-4 md:px-6">
-        <div className="flex items-center justify-between h-20">
-          {/* Logo de imagen más grande y mejor integrado */}
-          <motion.a 
-            href="/" 
-            className="flex items-center" 
-            data-testid="logo"
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
-          >
-            <img 
-              src="/logo-display.png" 
-              alt="Display - Reparación de Celulares" 
-              className="h-12 w-auto object-contain"
-            />
-          </motion.a>
+        <div className="flex items-center h-16">
+          {/* Logo integrado con navegación */}
+          <div className="flex items-center gap-0 flex-1">
+            <motion.a 
+              href="/" 
+              className="flex items-center pr-4 border-r border-white/20" 
+              data-testid="logo"
+              whileHover={{ scale: 1.02 }}
+              whileTap={{ scale: 0.98 }}
+            >
+              <img 
+                src="/logo-display.png" 
+                alt="Display - Reparación de Celulares" 
+                className="h-10 w-auto object-contain"
+              />
+            </motion.a>
 
-          {/* Links de navegación más compactos */}
-          <div className="hidden lg:flex items-center gap-0">
+            {/* Links de navegación unidos al logo */}
+            <div className="hidden lg:flex items-center gap-0 pl-4">
             {navLinks.map((link, index) => (
               <motion.a
                 key={link.href}
@@ -111,9 +112,10 @@ export default function Navbar() {
               </motion.a>
             ))}
           </div>
+          </div>
 
           {/* Contacto y CTA */}
-          <div className="hidden lg:flex items-center gap-4">
+          <div className="hidden lg:flex items-center gap-3">
             {/* EDITAR: Número de teléfono */}
             <motion.a
               href="tel:+5214931420507"

@@ -82,7 +82,7 @@ const services = [
 
 export default function Services() {
   return (
-    <section id="servicios" className="py-24 bg-secondary/30" data-testid="services-section">
+    <section id="servicios" className="py-12 bg-secondary/30" data-testid="services-section">
       <div className="container mx-auto px-4 md:px-6">
         <div className="flex flex-col items-center text-center gap-4 mb-16">
           <h2 className="text-primary font-bold tracking-widest uppercase text-sm">Nuestra Experiencia</h2>
