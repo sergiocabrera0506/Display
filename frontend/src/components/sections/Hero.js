@@ -120,10 +120,10 @@ export default function Hero() {
                 className="absolute -bottom-8 -left-8 bg-white/90 backdrop-blur-lg p-6 rounded-2xl shadow-xl z-20 hidden md:block border-2 border-brand-blue/20"
               >
                 <p className="text-sm font-bold text-brand-blue">Baterías</p>
-                <p className="text-xs text-muted-foreground">$750 MXN</p>
+                <p className="text-xs text-brand-red font-semibold">$750 MXN</p>
               </motion.div>
             </div>
-            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120%] h-[120%] bg-gradient-to-tr from-primary/20 to-accent/20 rounded-full blur-3xl -z-10" />
+            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120%] h-[120%] bg-gradient-to-tr from-brand-blue/10 to-brand-red/10 rounded-full blur-3xl -z-10" />
           </motion.div>
         </div>
       </div>
