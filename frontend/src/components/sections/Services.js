@@ -100,21 +100,21 @@ export default function Services() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: index * 0.1 }}
-              className="bg-background/80 backdrop-blur-lg p-6 rounded-[2rem] hover:shadow-2xl hover:shadow-primary/5 transition-all group border border-border"
+              className="bg-white p-6 rounded-[2rem] hover:shadow-2xl hover:shadow-brand-blue/10 transition-all group border border-gray-200"
               data-testid={`service-card-${index}`}
             >
               <div className={`w-14 h-14 ${service.color} rounded-2xl flex items-center justify-center mb-6 shadow-lg rotate-3 group-hover:rotate-0 transition-transform`}>
                 <service.icon className="text-white w-7 h-7" />
               </div>
-              <h4 className="text-xl font-bold mb-3">{service.title}</h4>
-              <p className="text-muted-foreground text-sm leading-relaxed mb-6">
+              <h4 className="text-xl font-bold text-brand-blue mb-3">{service.title}</h4>
+              <p className="text-gray-600 text-sm leading-relaxed mb-6">
                 {service.description}
               </p>
-              <div className="flex items-center justify-between mt-auto pt-6 border-t border-border/50">
-                <span className="font-bold text-primary">{service.price}</span>
+              <div className="flex items-center justify-between mt-auto pt-6 border-t border-gray-200">
+                <span className="font-bold text-brand-red">{service.price}</span>
                 <a 
                   href="https://wa.me/5214931420507" 
-                  className="text-sm font-bold text-muted-foreground hover:text-primary transition-colors"
+                  className="text-sm font-bold text-brand-blue hover:text-brand-red transition-colors"
                   data-testid={`service-consult-${index}`}
                 >
                   Consultar →
