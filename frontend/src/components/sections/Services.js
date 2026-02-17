@@ -1,13 +1,40 @@
+/**
+ * ============================================
+ * SECCIÓN: SERVICIOS Y PRECIOS
+ * ============================================
+ * 
+ * EDITAR SERVICIOS:
+ * - Lista de servicios: Líneas 20-65
+ * - Cada servicio tiene: title, description, icon, price, color
+ * 
+ * AGREGAR NUEVO SERVICIO:
+ * Copiar y pegar un bloque como este:
+ * {
+ *   title: 'Nombre del Servicio',
+ *   description: 'Descripción del servicio',
+ *   icon: NombreIcono,  // Importar de lucide-react
+ *   price: '$XXX MXN',
+ *   color: 'bg-color-500',
+ * },
+ * 
+ * COLORES DISPONIBLES: bg-blue-500, bg-green-500, bg-yellow-500, 
+ * bg-orange-500, bg-cyan-500, bg-purple-500, bg-red-500, bg-pink-500
+ * 
+ * ============================================
+ */
+
 import { motion } from 'framer-motion';
 import { Smartphone, Battery, Zap, Settings, Mic, Wrench, ShieldAlert } from 'lucide-react';
 
+/* ========== LISTA DE SERVICIOS ========== */
+/* EDITAR: Modificar precios, descripciones o agregar nuevos servicios aquí */
 const services = [
   {
     title: 'Cambio de Pantalla',
     description: 'Reparamos cristales rotos y pantallas LCD/OLED con repuestos originales o de alta calidad.',
     icon: Smartphone,
     price: '$700 - $2,000 MXN',
-    color: 'bg-blue-500',
+    color: 'bg-brand-blue',
   },
   {
     title: 'Cambio de Batería',
@@ -28,7 +55,7 @@ const services = [
     description: '¿No te escuchan en las llamadas? Reemplazamos el micrófono para que vuelvas a comunicarte.',
     icon: Mic,
     price: '$200 MXN',
-    color: 'bg-orange-500',
+    color: 'bg-brand-red',
   },
   {
     title: 'Mantenimiento de Hardware',
