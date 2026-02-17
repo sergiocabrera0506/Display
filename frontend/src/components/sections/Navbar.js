@@ -13,7 +13,7 @@
 
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, Phone, Smartphone, ChevronDown, Wrench, ShoppingBag, Camera, Star, MapPin, Award } from 'lucide-react';
+import { Menu, X, Phone, Wrench, ShoppingBag, Camera, Star, MapPin } from 'lucide-react';
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
@@ -58,31 +58,25 @@ export default function Navbar() {
       transition={{ duration: 0.5, ease: "easeOut" }}
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
         scrolled 
-          ? 'bg-white/95 backdrop-blur-xl shadow-xl shadow-brand-blue/5' 
-          : 'bg-gradient-to-b from-white/80 to-transparent'
+          ? 'bg-[#0a1628]/95 backdrop-blur-xl shadow-xl shadow-brand-blue/20' 
+          : 'bg-gradient-to-b from-[#0a1628] to-[#0a1628]/80'
       }`}
     >
       <div className="container mx-auto px-4 md:px-6">
         <div className="flex items-center justify-between h-20">
-          {/* Logo animado */}
+          {/* Logo de imagen */}
           <motion.a 
             href="/" 
-            className="flex items-center gap-3 group" 
+            className="flex items-center" 
             data-testid="logo"
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
           >
-            <motion.div 
-              className="w-11 h-11 bg-gradient-to-br from-brand-blue to-brand-blue/80 rounded-xl flex items-center justify-center shadow-lg shadow-brand-blue/20"
-              whileHover={{ rotate: [0, -10, 10, 0] }}
-              transition={{ duration: 0.5 }}
-            >
-              <Smartphone className="w-6 h-6 text-white" />
-            </motion.div>
-            <div className="flex flex-col">
-              <span className="text-2xl font-bold tracking-tight text-brand-blue">Display</span>
-              <span className="text-[10px] text-brand-red font-medium -mt-1 tracking-wider">REPARACIÓN PROFESIONAL</span>
-            </div>
+            <img 
+              src="/logo-display.png" 
+              alt="Display - Reparación de Celulares" 
+              className="h-14 w-auto object-contain"
+            />
           </motion.a>
 
           {/* Links de navegación con animaciones */}
@@ -97,13 +91,13 @@ export default function Navbar() {
                 className={`relative px-4 py-2 rounded-full text-sm font-medium transition-all duration-300 group flex items-center gap-2
                   ${activeLink === link.href 
                     ? 'text-brand-red' 
-                    : 'text-gray-600 hover:text-brand-blue'
+                    : 'text-gray-300 hover:text-white'
                   }`}
                 data-testid={`nav-link-${link.label.toLowerCase()}`}
                 onMouseEnter={() => setActiveLink(link.href)}
               >
                 <link.icon className={`w-4 h-4 transition-all duration-300 ${
-                  activeLink === link.href ? 'text-brand-red' : 'text-gray-400 group-hover:text-brand-blue'
+                  activeLink === link.href ? 'text-brand-red' : 'text-cyan-400 group-hover:text-white'
                 }`} />
                 <span>{link.label}</span>
                 
@@ -111,7 +105,7 @@ export default function Navbar() {
                 {activeLink === link.href && (
                   <motion.div
                     layoutId="activeIndicator"
-                    className="absolute inset-0 bg-brand-red/10 rounded-full -z-10"
+                    className="absolute inset-0 bg-brand-red/20 rounded-full -z-10"
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
                     exit={{ opacity: 0 }}
@@ -121,7 +115,7 @@ export default function Navbar() {
                 
                 {/* Línea inferior animada */}
                 <motion.span
-                  className="absolute bottom-0 left-1/2 h-0.5 bg-brand-red rounded-full"
+                  className="absolute bottom-0 left-1/2 h-0.5 bg-cyan-400 rounded-full"
                   initial={{ width: 0, x: '-50%' }}
                   whileHover={{ width: '60%' }}
                   transition={{ duration: 0.3 }}
@@ -135,7 +129,7 @@ export default function Navbar() {
             {/* EDITAR: Número de teléfono */}
             <motion.a
               href="tel:+5214931420507"
-              className="flex items-center gap-2 text-sm font-medium text-gray-600 hover:text-brand-blue transition-colors px-3 py-2 rounded-full hover:bg-brand-light"
+              className="flex items-center gap-2 text-sm font-medium text-gray-300 hover:text-white transition-colors px-3 py-2 rounded-full hover:bg-white/10"
               data-testid="phone-link"
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
@@ -144,7 +138,7 @@ export default function Navbar() {
                 animate={{ rotate: [0, 10, -10, 0] }}
                 transition={{ duration: 2, repeat: Infinity, repeatDelay: 3 }}
               >
-                <Phone className="w-4 h-4 text-brand-red" />
+                <Phone className="w-4 h-4 text-cyan-400" />
               </motion.div>
               <span className="hidden xl:inline">+52 1 493 142 0507</span>
             </motion.a>
@@ -176,7 +170,7 @@ export default function Navbar() {
           {/* Botón menú móvil animado */}
           <motion.button
             onClick={() => setIsOpen(!isOpen)}
-            className="lg:hidden p-2 text-brand-blue rounded-xl hover:bg-brand-light transition-colors"
+            className="lg:hidden p-2 text-white rounded-xl hover:bg-white/10 transition-colors"
             data-testid="mobile-menu-btn"
             whileTap={{ scale: 0.9 }}
           >
@@ -217,7 +211,7 @@ export default function Navbar() {
               transition={{ duration: 0.3 }}
               data-testid="mobile-menu"
             >
-              <div className="py-4 border-t border-gray-100">
+              <div className="py-4 border-t border-white/10">
                 {navLinks.map((link, index) => (
                   <motion.a
                     key={link.href}
@@ -226,9 +220,9 @@ export default function Navbar() {
                     initial={{ x: -20, opacity: 0 }}
                     animate={{ x: 0, opacity: 1 }}
                     transition={{ delay: index * 0.05 }}
-                    className="flex items-center gap-3 py-3 px-2 text-sm font-medium text-gray-600 hover:text-brand-red hover:bg-brand-light rounded-xl transition-all"
+                    className="flex items-center gap-3 py-3 px-2 text-sm font-medium text-gray-300 hover:text-white hover:bg-white/10 rounded-xl transition-all"
                   >
-                    <link.icon className="w-5 h-5 text-brand-red" />
+                    <link.icon className="w-5 h-5 text-cyan-400" />
                     {link.label}
                   </motion.a>
                 ))}
