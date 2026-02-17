@@ -24,12 +24,12 @@ const reviews = [
 
 export default function Reviews() {
   return (
-    <section id="resenas" className="py-12 bg-brand-light" data-testid="reviews-section">
+    <section id="resenas" className="py-8 md:py-12 bg-brand-light" data-testid="reviews-section">
       <div className="container mx-auto px-4 md:px-6">
-        <div className="flex flex-col items-center text-center gap-4 mb-16">
-          <h2 className="text-brand-red font-bold tracking-widest uppercase text-sm">Testimonios</h2>
-          <h3 className="text-4xl md:text-5xl font-bold text-brand-blue" data-testid="reviews-title">Lo que dicen nuestros clientes</h3>
-          <p className="text-gray-600 max-w-2xl">
+        <div className="flex flex-col items-center text-center gap-2 md:gap-4 mb-6 md:mb-16">
+          <h2 className="text-brand-red font-bold tracking-widest uppercase text-xs md:text-sm">Testimonios</h2>
+          <h3 className="text-2xl md:text-4xl lg:text-5xl font-bold text-brand-blue" data-testid="reviews-title">Lo que dicen nuestros clientes</h3>
+          <p className="text-gray-600 max-w-2xl text-sm md:text-base">
             La confianza se gana con cada tornillo ajustado y cada cliente sonriente.
           </p>
         </div>

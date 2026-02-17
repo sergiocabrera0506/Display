@@ -31,9 +31,9 @@ export default function Location() {
   const googleMapsLink = `https://www.google.com/maps?q=${LAT},${LNG}`;
 
   return (
-    <section id="visitanos" className="py-12 bg-brand-light" data-testid="location-section">
+    <section id="visitanos" className="py-8 md:py-12 bg-brand-light" data-testid="location-section">
       <div className="container mx-auto px-4 md:px-6">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 md:gap-12 items-center">
           
           {/* ========== CONTENIDO IZQUIERDO ========== */}
           <motion.div
@@ -41,32 +41,32 @@ export default function Location() {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="flex flex-col gap-6"
+            className="flex flex-col gap-3 md:gap-6 text-center lg:text-left"
           >
             {/* EDITAR: Etiqueta superior */}
-            <span className="text-brand-red font-bold tracking-widest uppercase text-sm">
+            <span className="text-brand-red font-bold tracking-widest uppercase text-xs md:text-sm">
               Visítanos
             </span>
             
             {/* EDITAR: Título principal */}
-            <h3 className="text-4xl md:text-5xl font-bold text-brand-blue leading-tight italic" data-testid="location-title">
+            <h3 className="text-2xl md:text-4xl lg:text-5xl font-bold text-brand-blue leading-tight italic" data-testid="location-title">
               Tu equipo merece lo mejor. Ven a vernos.
             </h3>
             
             {/* EDITAR: Descripción */}
-            <p className="text-gray-600 text-lg leading-relaxed">
+            <p className="text-gray-600 text-sm md:text-lg leading-relaxed">
               Estamos ubicados en el corazón de la ciudad. Equipados con tecnología de punta para cuidar tu dispositivo.
             </p>
             
             {/* ========== HORARIO DE ATENCIÓN ========== */}
             {/* EDITAR: Cambiar días y horas aquí */}
-            <div className="flex items-start gap-4 mt-4">
-              <div className="w-3 h-3 rounded-full bg-brand-blue mt-2"></div>
-              <div>
-                <h4 className="font-bold text-brand-blue text-lg">Horario de Atención</h4>
-                <p className="text-gray-600">Domingo a Jueves : 8:00 AM - 7:00 PM</p>
-                <p className="text-gray-600">Viernes : 8:00 AM - 4:00 PM</p>
-                <p className="text-gray-600">Sabado Cerrado</p>
+            <div className="flex items-start gap-3 md:gap-4 mt-2 md:mt-4 justify-center lg:justify-start">
+              <div className="w-2 h-2 md:w-3 md:h-3 rounded-full bg-brand-blue mt-1.5 md:mt-2"></div>
+              <div className="text-left">
+                <h4 className="font-bold text-brand-blue text-base md:text-lg">Horario de Atención</h4>
+                <p className="text-gray-600 text-sm">Domingo a Jueves : 8:00 AM - 7:00 PM</p>
+                <p className="text-gray-600 text-sm">Viernes : 8:00 AM - 4:00 PM</p>
+                <p className="text-gray-600 text-sm">Sabado Cerrado</p>
               </div>
             </div>
 
@@ -76,10 +76,10 @@ export default function Location() {
               href="https://wa.me/5214931420507"
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-6 inline-flex items-center gap-3 bg-brand-blue text-white px-8 py-4 rounded-2xl font-bold text-lg hover:bg-brand-blue/90 transition-all w-fit shadow-lg shadow-brand-blue/30"
+              className="mt-3 md:mt-6 inline-flex items-center justify-center gap-2 md:gap-3 bg-brand-blue text-white px-6 py-3 md:px-8 md:py-4 rounded-xl md:rounded-2xl font-bold text-sm md:text-lg hover:bg-brand-blue/90 transition-all w-full lg:w-fit shadow-lg shadow-brand-blue/30"
               data-testid="location-cta"
             >
-              <MessageSquare className="w-5 h-5" />
+              <MessageSquare className="w-4 h-4 md:w-5 md:h-5" />
               Escríbenos para una cita
             </a>
           </motion.div>

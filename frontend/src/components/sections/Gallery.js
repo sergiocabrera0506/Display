@@ -36,20 +36,20 @@ const galleryItems = [
 
 export default function Gallery() {
   return (
-    <section id="galeria" className="py-12 bg-secondary/30" data-testid="gallery-section">
+    <section id="galeria" className="py-8 md:py-12 bg-secondary/30" data-testid="gallery-section">
       <div className="container mx-auto px-4 md:px-6">
-        <div className="flex flex-col items-center text-center gap-4 mb-16">
-          <div className="flex items-center gap-2 bg-primary/10 text-primary px-4 py-2 rounded-full">
-            <Camera className="w-4 h-4" />
-            <span className="text-sm font-bold tracking-wide uppercase">Nuestro Trabajo</span>
+        <div className="flex flex-col items-center text-center gap-2 md:gap-4 mb-6 md:mb-16">
+          <div className="flex items-center gap-2 bg-primary/10 text-primary px-3 py-1.5 md:px-4 md:py-2 rounded-full">
+            <Camera className="w-3.5 h-3.5 md:w-4 md:h-4" />
+            <span className="text-xs md:text-sm font-bold tracking-wide uppercase">Nuestro Trabajo</span>
           </div>
-          <h3 className="text-4xl md:text-5xl font-bold" data-testid="gallery-title">Galería de Trabajos</h3>
-          <p className="text-muted-foreground max-w-2xl">
+          <h3 className="text-2xl md:text-4xl lg:text-5xl font-bold" data-testid="gallery-title">Galería de Trabajos</h3>
+          <p className="text-muted-foreground max-w-2xl text-sm md:text-base">
             Mira algunos de los trabajos que hemos realizado. Cada reparación es un compromiso con la calidad.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-3 md:gap-6">
           {galleryItems.map((item, index) => (
             <motion.div
               key={item.title}
@@ -57,7 +57,7 @@ export default function Gallery() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: index * 0.1 }}
-              className="group relative overflow-hidden rounded-[2rem] cursor-pointer"
+              className="group relative overflow-hidden rounded-xl md:rounded-[2rem] cursor-pointer"
               data-testid={`gallery-item-${index}`}
             >
               <div className="aspect-[4/3] overflow-hidden">
