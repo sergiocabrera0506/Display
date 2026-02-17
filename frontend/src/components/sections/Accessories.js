@@ -3,7 +3,7 @@ import { ShoppingBag, Star, ArrowRight } from 'lucide-react';
 
 const products = [
   {
-    name: 'Fundas Premium Carbon',
+    name: 'Fundas ',
     category: 'Fundas',
     price: '$299 MXN',
     image: 'https://images.unsplash.com/photo-1541807084-5c52b6b3adef?auto=format&fit=crop&q=80&w=400',
@@ -41,7 +41,7 @@ export default function Accessories() {
             <h2 className="text-primary font-bold tracking-widest uppercase text-sm">Catálogo Premium</h2>
             <h3 className="text-4xl md:text-5xl font-bold" data-testid="accessories-title">Accesorios de Élite</h3>
             <p className="text-muted-foreground max-w-xl">
-              Complementa tu estilo con nuestra selección curada de gadgets y protección de alto nivel.
+              Complementa tu estilo con nuestra selección de gadgets y protección de alto nivel.
             </p>
           </div>
           <a

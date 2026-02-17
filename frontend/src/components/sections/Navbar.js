@@ -64,7 +64,7 @@ export default function Navbar() {
     >
       <div className="container mx-auto px-4 md:px-6">
         <div className="flex items-center justify-between h-20">
-          {/* Logo de imagen */}
+          {/* Logo de imagen más grande y mejor integrado */}
           <motion.a 
             href="/" 
             className="flex items-center" 
@@ -75,12 +75,12 @@ export default function Navbar() {
             <img 
               src="/logo-display.png" 
               alt="Display - Reparación de Celulares" 
-              className="h-14 w-auto object-contain"
+              className="h-12 w-auto object-contain"
             />
           </motion.a>
 
-          {/* Links de navegación con animaciones */}
-          <div className="hidden lg:flex items-center gap-1">
+          {/* Links de navegación más compactos */}
+          <div className="hidden lg:flex items-center gap-0">
             {navLinks.map((link, index) => (
               <motion.a
                 key={link.href}
@@ -88,7 +88,7 @@ export default function Navbar() {
                 initial={{ opacity: 0, y: -20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: index * 0.1 }}
-                className={`relative px-4 py-2 rounded-full text-sm font-medium transition-all duration-300 group flex items-center gap-2
+                className={`relative px-3 py-2 text-sm font-medium transition-all duration-300 group flex items-center gap-1.5
                   ${activeLink === link.href 
                     ? 'text-brand-red' 
                     : 'text-gray-300 hover:text-white'
@@ -96,29 +96,17 @@ export default function Navbar() {
                 data-testid={`nav-link-${link.label.toLowerCase()}`}
                 onMouseEnter={() => setActiveLink(link.href)}
               >
-                <link.icon className={`w-4 h-4 transition-all duration-300 ${
-                  activeLink === link.href ? 'text-brand-red' : 'text-cyan-400 group-hover:text-white'
+                <link.icon className={`w-3.5 h-3.5 transition-all duration-300 ${
+                  activeLink === link.href ? 'text-brand-red' : 'text-cyan-400 group-hover:text-cyan-300'
                 }`} />
                 <span>{link.label}</span>
                 
-                {/* Indicador animado de hover/activo */}
-                {activeLink === link.href && (
-                  <motion.div
-                    layoutId="activeIndicator"
-                    className="absolute inset-0 bg-brand-red/20 rounded-full -z-10"
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    exit={{ opacity: 0 }}
-                    transition={{ duration: 0.2 }}
-                  />
-                )}
-                
                 {/* Línea inferior animada */}
                 <motion.span
-                  className="absolute bottom-0 left-1/2 h-0.5 bg-cyan-400 rounded-full"
+                  className="absolute bottom-0 left-1/2 h-0.5 bg-brand-red rounded-full"
                   initial={{ width: 0, x: '-50%' }}
-                  whileHover={{ width: '60%' }}
-                  transition={{ duration: 0.3 }}
+                  animate={{ width: activeLink === link.href ? '70%' : 0, x: '-50%' }}
+                  transition={{ duration: 0.2 }}
                 />
               </motion.a>
             ))}
