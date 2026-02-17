@@ -59,7 +59,7 @@ export default function Navbar() {
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
         scrolled 
           ? 'bg-[#0a1628]/95 backdrop-blur-xl shadow-xl shadow-brand-blue/20' 
-          : 'bg-gradient-to-b from-[#0a1628] to-[#0a1628]/80'
+          : 'bg-[#0a1628]'
       }`}
     >
       <div className="container mx-auto px-4 md:px-6">
