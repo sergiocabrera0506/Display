@@ -82,17 +82,17 @@ const services = [
 
 export default function Services() {
   return (
-    <section id="servicios" className="py-12 bg-secondary/30" data-testid="services-section">
+    <section id="servicios" className="py-8 md:py-12 bg-secondary/30" data-testid="services-section">
       <div className="container mx-auto px-4 md:px-6">
-        <div className="flex flex-col items-center text-center gap-3 mb-10">
-          <h2 className="text-primary font-bold tracking-widest uppercase text-sm">Nuestra Experiencia</h2>
-          <h3 className="text-4xl md:text-5xl font-bold" data-testid="services-title">Servicios Especializados</h3>
-          <p className="text-muted-foreground max-w-2xl">
+        <div className="flex flex-col items-center text-center gap-2 md:gap-3 mb-6 md:mb-10">
+          <h2 className="text-primary font-bold tracking-widest uppercase text-xs md:text-sm">Nuestra Experiencia</h2>
+          <h3 className="text-2xl md:text-4xl lg:text-5xl font-bold" data-testid="services-title">Servicios Especializados</h3>
+          <p className="text-muted-foreground max-w-2xl text-sm md:text-base">
             Contamos con las herramientas más modernas para reparar tu equipo con precisión quirúrgica.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+        <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 md:gap-6">
           {services.map((service, index) => (
             <motion.div
               key={service.title}
@@ -100,21 +100,21 @@ export default function Services() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: index * 0.1 }}
-              className="bg-white p-6 rounded-[2rem] hover:shadow-2xl hover:shadow-brand-blue/10 transition-all group border border-gray-200"
+              className="bg-white p-4 md:p-6 rounded-2xl md:rounded-[2rem] hover:shadow-2xl hover:shadow-brand-blue/10 transition-all group border border-gray-200"
               data-testid={`service-card-${index}`}
             >
-              <div className={`w-14 h-14 ${service.color} rounded-2xl flex items-center justify-center mb-6 shadow-lg rotate-3 group-hover:rotate-0 transition-transform`}>
-                <service.icon className="text-white w-7 h-7" />
+              <div className={`w-10 h-10 md:w-14 md:h-14 ${service.color} rounded-xl md:rounded-2xl flex items-center justify-center mb-3 md:mb-6 shadow-lg rotate-3 group-hover:rotate-0 transition-transform`}>
+                <service.icon className="text-white w-5 h-5 md:w-7 md:h-7" />
               </div>
-              <h4 className="text-xl font-bold text-brand-blue mb-3">{service.title}</h4>
-              <p className="text-gray-600 text-sm leading-relaxed mb-6">
+              <h4 className="text-sm md:text-xl font-bold text-brand-blue mb-1 md:mb-3">{service.title}</h4>
+              <p className="text-gray-600 text-xs md:text-sm leading-relaxed mb-3 md:mb-6 hidden md:block">
                 {service.description}
               </p>
-              <div className="flex items-center justify-between mt-auto pt-6 border-t border-gray-200">
-                <span className="font-bold text-brand-red">{service.price}</span>
+              <div className="flex flex-col md:flex-row items-start md:items-center justify-between mt-auto pt-3 md:pt-6 border-t border-gray-200 gap-1 md:gap-0">
+                <span className="font-bold text-brand-red text-xs md:text-base">{service.price}</span>
                 <a 
                   href="https://wa.me/5214931420507" 
-                  className="text-sm font-bold text-brand-blue hover:text-brand-red transition-colors"
+                  className="text-xs md:text-sm font-bold text-brand-blue hover:text-brand-red transition-colors"
                   data-testid={`service-consult-${index}`}
                 >
                   Consultar →
