@@ -24,35 +24,34 @@ import { motion } from 'framer-motion';
 import { Award, BadgeCheck, Shield } from 'lucide-react';
 
 /* ========== LISTA DE TÉCNICOS CERTIFICADOS ========== */
-/* EDITAR: Agregar o modificar técnicos aquí */
 const technicians = [
   {
-    name: 'Carlos Hernández',
-    role: 'Técnico Senior',
-    certifications: ['Apple Certified', 'Samsung Authorized'],
+    name: 'josafath',
+    role: 'Técnico en hardware',
+    certifications: ['Edutin Academy'],
     image: 'https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&q=80&w=400',
     years: '8 años de experiencia',
   },
   {
-    name: 'María González',
+    name: 'Ruth',
     role: 'Especialista en Software',
-    certifications: ['Google Certified', 'Microsoft Partner'],
+    certifications: ['Google Certified'],
     image: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=400',
     years: '5 años de experiencia',
   },
   {
-    name: 'Roberto Martínez',
+    name: 'Arturo',
     role: 'Experto en Microsoldadura',
     certifications: ['iFixit Pro', 'Huawei Certified'],
     image: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&q=80&w=400',
-    years: '10 años de experiencia',
+    years: '6 años de experiencia',
   },
   {
-    name: 'Ana López',
+    name: 'Daniel ',
     role: 'Técnica de Diagnóstico',
-    certifications: ['Xiaomi Authorized', 'LG Certified'],
+    certifications: ['Xiaomi Authorized'],
     image: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&q=80&w=400',
-    years: '6 años de experiencia',
+    years: '2 años de experiencia',
   },
 ];
 
