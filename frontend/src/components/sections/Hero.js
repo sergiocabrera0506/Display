@@ -81,7 +81,7 @@ export default function Hero() {
           >
             <div className="relative z-10 w-full aspect-square max-w-xl mx-auto">
               <img
-                src="https://images.unsplash.com/photo-1591799264318-7e6ef8ddb7ea?auto=format&fit=crop&q=80&w=800"
+                src="https://images.unsplash.com/photo-1601784551446-20c9e07cdbdb?auto=format&fit=crop&q=80&w=800"
                 alt="Reparación de Celular"
                 className="w-full h-full object-cover rounded-[3rem] shadow-2xl rotate-3"
                 data-testid="hero-image"
