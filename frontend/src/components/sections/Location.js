@@ -31,7 +31,7 @@ export default function Location() {
   const googleMapsLink = `https://www.google.com/maps?q=${LAT},${LNG}`;
 
   return (
-    <section id="visitanos" className="py-24 bg-brand-light" data-testid="location-section">
+    <section id="visitanos" className="py-12 bg-brand-light" data-testid="location-section">
       <div className="container mx-auto px-4 md:px-6">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           

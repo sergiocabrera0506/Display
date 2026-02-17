@@ -36,7 +36,7 @@ const galleryItems = [
 
 export default function Gallery() {
   return (
-    <section id="galeria" className="py-24 bg-secondary/30" data-testid="gallery-section">
+    <section id="galeria" className="py-12 bg-secondary/30" data-testid="gallery-section">
       <div className="container mx-auto px-4 md:px-6">
         <div className="flex flex-col items-center text-center gap-4 mb-16">
           <div className="flex items-center gap-2 bg-primary/10 text-primary px-4 py-2 rounded-full">

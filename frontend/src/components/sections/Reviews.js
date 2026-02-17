@@ -24,7 +24,7 @@ const reviews = [
 
 export default function Reviews() {
   return (
-    <section id="resenas" className="py-24 bg-brand-light" data-testid="reviews-section">
+    <section id="resenas" className="py-12 bg-brand-light" data-testid="reviews-section">
       <div className="container mx-auto px-4 md:px-6">
         <div className="flex flex-col items-center text-center gap-4 mb-16">
           <h2 className="text-brand-red font-bold tracking-widest uppercase text-sm">Testimonios</h2>

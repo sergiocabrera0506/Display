@@ -84,7 +84,7 @@ export default function Services() {
   return (
     <section id="servicios" className="py-12 bg-secondary/30" data-testid="services-section">
       <div className="container mx-auto px-4 md:px-6">
-        <div className="flex flex-col items-center text-center gap-4 mb-16">
+        <div className="flex flex-col items-center text-center gap-3 mb-10">
           <h2 className="text-primary font-bold tracking-widest uppercase text-sm">Nuestra Experiencia</h2>
           <h3 className="text-4xl md:text-5xl font-bold" data-testid="services-title">Servicios Especializados</h3>
           <p className="text-muted-foreground max-w-2xl">

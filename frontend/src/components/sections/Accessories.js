@@ -36,7 +36,7 @@ export default function Accessories() {
   return (
     <section id="accesorios" className="py-12" data-testid="accessories-section">
       <div className="container mx-auto px-4 md:px-6">
-        <div className="flex flex-col md:flex-row justify-between items-end gap-8 mb-16">
+        <div className="flex flex-col md:flex-row justify-between items-end gap-6 mb-10">
           <div className="flex flex-col gap-4">
             <h3 className="text-4xl md:text-5xl font-bold" data-testid="accessories-title">Accesorios</h3>
           </div>

@@ -57,7 +57,7 @@ const technicians = [
 
 export default function Certificates() {
   return (
-    <section id="certificados" className="py-24 bg-white" data-testid="certificates-section">
+    <section id="certificados" className="py-12 bg-white" data-testid="certificates-section">
       <div className="container mx-auto px-4 md:px-6">
         {/* ========== ENCABEZADO ========== */}
         <div className="flex flex-col items-center text-center gap-4 mb-16">
