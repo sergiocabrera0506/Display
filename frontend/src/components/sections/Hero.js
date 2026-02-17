@@ -71,21 +71,21 @@ export default function Hero() {
             
             <div className="flex items-center gap-8 pt-4">
               <div className="flex items-center gap-3">
-                <div className="w-12 h-12 rounded-full bg-accent/10 flex items-center justify-center">
-                  <ShieldCheck className="text-primary w-6 h-6" />
+                <div className="w-12 h-12 rounded-full bg-brand-red/10 flex items-center justify-center">
+                  <ShieldCheck className="text-brand-red w-6 h-6" />
                 </div>
                 <div>
-                  <p className="text-sm font-bold">Piezas Premium</p>
-                  <p className="text-xs text-muted-foreground">Originales y Grado A</p>
+                  <p className="text-sm font-bold text-brand-blue">Piezas Premium</p>
+                  <p className="text-xs text-gray-500">Originales y Grado A</p>
                 </div>
               </div>
               <div className="flex items-center gap-3">
-                <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center">
-                  <Zap className="text-primary w-6 h-6" />
+                <div className="w-12 h-12 rounded-full bg-brand-blue/10 flex items-center justify-center">
+                  <Zap className="text-brand-blue w-6 h-6" />
                 </div>
                 <div>
-                  <p className="text-sm font-bold">Servicio Express</p>
-                  <p className="text-xs text-muted-foreground">Mismo día</p>
+                  <p className="text-sm font-bold text-brand-blue">Servicio Express</p>
+                  <p className="text-xs text-gray-500">Mismo día</p>
                 </div>
               </div>
             </div>
@@ -104,20 +104,22 @@ export default function Hero() {
                 className="w-full h-full object-cover rounded-[3rem] shadow-2xl rotate-3"
                 data-testid="hero-image"
               />
+              {/* EDITAR: Tarjeta flotante de pantallas */}
               <motion.div
                 animate={{ y: [0, -10, 0] }}
                 transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-                className="absolute -top-8 -right-8 bg-background/80 backdrop-blur-lg p-6 rounded-2xl shadow-xl z-20 hidden md:block border border-border"
+                className="absolute -top-8 -right-8 bg-white/90 backdrop-blur-lg p-6 rounded-2xl shadow-xl z-20 hidden md:block border-2 border-brand-red/20"
               >
-                <p className="text-sm font-bold">Pantallas</p>
-                <p className="text-xs text-muted-foreground">Desde $700 MXN</p>
+                <p className="text-sm font-bold text-brand-blue">Pantallas</p>
+                <p className="text-xs text-brand-red font-semibold">Desde $700 MXN</p>
               </motion.div>
+              {/* EDITAR: Tarjeta flotante de baterías */}
               <motion.div
                 animate={{ y: [0, 10, 0] }}
                 transition={{ duration: 4, repeat: Infinity, ease: "easeInOut", delay: 1 }}
-                className="absolute -bottom-8 -left-8 bg-background/80 backdrop-blur-lg p-6 rounded-2xl shadow-xl z-20 hidden md:block border border-border"
+                className="absolute -bottom-8 -left-8 bg-white/90 backdrop-blur-lg p-6 rounded-2xl shadow-xl z-20 hidden md:block border-2 border-brand-blue/20"
               >
-                <p className="text-sm font-bold">Baterías</p>
+                <p className="text-sm font-bold text-brand-blue">Baterías</p>
                 <p className="text-xs text-muted-foreground">$750 MXN</p>
               </motion.div>
             </div>
