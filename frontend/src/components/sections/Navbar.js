@@ -1,122 +1,256 @@
 /**
  * ============================================
- * SECCIÓN: NAVBAR / NAVEGACIÓN
+ * SECCIÓN: NAVBAR / NAVEGACIÓN ANIMADA
  * ============================================
  * 
  * EDITAR AQUÍ:
- * - Links de navegación: Líneas 27-32
- * - Número de teléfono: Línea 66
- * - Botón WhatsApp: Línea 73
+ * - Links de navegación: Líneas 35-40
+ * - Número de teléfono: Línea 100
+ * - Botón WhatsApp: Línea 110
  * 
  * ============================================
  */
 
 import { useState, useEffect } from 'react';
-import { Menu, X, Phone, Smartphone } from 'lucide-react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { Menu, X, Phone, Smartphone, ChevronDown, Wrench, ShoppingBag, Camera, Star, MapPin, Award } from 'lucide-react';
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [activeLink, setActiveLink] = useState('');
 
   useEffect(() => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 50);
+      
+      // Detectar sección activa
+      const sections = ['servicios', 'accesorios', 'galeria', 'visitanos', 'resenas', 'certificados'];
+      for (const section of sections) {
+        const element = document.getElementById(section);
+        if (element) {
+          const rect = element.getBoundingClientRect();
+          if (rect.top <= 100 && rect.bottom >= 100) {
+            setActiveLink(`#${section}`);
+            break;
+          }
+        }
+      }
     };
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  /* EDITAR: Links de navegación */
+  /* EDITAR: Links de navegación con iconos */
   const navLinks = [
-    { href: '#servicios', label: 'Servicios' },
-    { href: '#accesorios', label: 'Accesorios' },
-    { href: '#galeria', label: 'Galería' },
-    { href: '#resenas', label: 'Reseñas' },
+    { href: '#servicios', label: 'Servicios', icon: Wrench },
+    { href: '#accesorios', label: 'Accesorios', icon: ShoppingBag },
+    { href: '#galeria', label: 'Galería', icon: Camera },
+    { href: '#visitanos', label: 'Ubicación', icon: MapPin },
+    { href: '#resenas', label: 'Reseñas', icon: Star },
   ];
 
   return (
-    <nav 
+    <motion.nav 
       data-testid="navbar"
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled ? 'bg-white/95 backdrop-blur-lg shadow-lg' : 'bg-transparent'
+      initial={{ y: -100 }}
+      animate={{ y: 0 }}
+      transition={{ duration: 0.5, ease: "easeOut" }}
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
+        scrolled 
+          ? 'bg-white/95 backdrop-blur-xl shadow-xl shadow-brand-blue/5' 
+          : 'bg-gradient-to-b from-white/80 to-transparent'
       }`}
     >
       <div className="container mx-auto px-4 md:px-6">
         <div className="flex items-center justify-between h-20">
-          <a href="/" className="flex items-center gap-2" data-testid="logo">
-            <div className="w-10 h-10 bg-brand-blue rounded-xl flex items-center justify-center">
+          {/* Logo animado */}
+          <motion.a 
+            href="/" 
+            className="flex items-center gap-3 group" 
+            data-testid="logo"
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
+          >
+            <motion.div 
+              className="w-11 h-11 bg-gradient-to-br from-brand-blue to-brand-blue/80 rounded-xl flex items-center justify-center shadow-lg shadow-brand-blue/20"
+              whileHover={{ rotate: [0, -10, 10, 0] }}
+              transition={{ duration: 0.5 }}
+            >
               <Smartphone className="w-6 h-6 text-white" />
+            </motion.div>
+            <div className="flex flex-col">
+              <span className="text-2xl font-bold tracking-tight text-brand-blue">Display</span>
+              <span className="text-[10px] text-brand-red font-medium -mt-1 tracking-wider">REPARACIÓN PROFESIONAL</span>
             </div>
-            <span className="text-2xl font-bold tracking-tight text-brand-blue">Display</span>
-          </a>
+          </motion.a>
 
-          <div className="hidden md:flex items-center gap-8">
-            {navLinks.map((link) => (
-              <a
+          {/* Links de navegación con animaciones */}
+          <div className="hidden lg:flex items-center gap-1">
+            {navLinks.map((link, index) => (
+              <motion.a
                 key={link.href}
                 href={link.href}
-                className="text-sm font-medium text-gray-600 hover:text-brand-red transition-colors"
+                initial={{ opacity: 0, y: -20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: index * 0.1 }}
+                className={`relative px-4 py-2 rounded-full text-sm font-medium transition-all duration-300 group flex items-center gap-2
+                  ${activeLink === link.href 
+                    ? 'text-brand-red' 
+                    : 'text-gray-600 hover:text-brand-blue'
+                  }`}
                 data-testid={`nav-link-${link.label.toLowerCase()}`}
+                onMouseEnter={() => setActiveLink(link.href)}
               >
-                {link.label}
-              </a>
+                <link.icon className={`w-4 h-4 transition-all duration-300 ${
+                  activeLink === link.href ? 'text-brand-red' : 'text-gray-400 group-hover:text-brand-blue'
+                }`} />
+                <span>{link.label}</span>
+                
+                {/* Indicador animado de hover/activo */}
+                {activeLink === link.href && (
+                  <motion.div
+                    layoutId="activeIndicator"
+                    className="absolute inset-0 bg-brand-red/10 rounded-full -z-10"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.2 }}
+                  />
+                )}
+                
+                {/* Línea inferior animada */}
+                <motion.span
+                  className="absolute bottom-0 left-1/2 h-0.5 bg-brand-red rounded-full"
+                  initial={{ width: 0, x: '-50%' }}
+                  whileHover={{ width: '60%' }}
+                  transition={{ duration: 0.3 }}
+                />
+              </motion.a>
             ))}
           </div>
 
-          <div className="hidden md:flex items-center gap-4">
+          {/* Contacto y CTA */}
+          <div className="hidden lg:flex items-center gap-4">
             {/* EDITAR: Número de teléfono */}
-            <a
+            <motion.a
               href="tel:+5214931420507"
-              className="flex items-center gap-2 text-sm font-medium text-gray-600 hover:text-brand-blue"
+              className="flex items-center gap-2 text-sm font-medium text-gray-600 hover:text-brand-blue transition-colors px-3 py-2 rounded-full hover:bg-brand-light"
               data-testid="phone-link"
+              whileHover={{ scale: 1.02 }}
+              whileTap={{ scale: 0.98 }}
             >
-              <Phone className="w-4 h-4 text-brand-red" />
-              +52 1 493 142 0507
-            </a>
-            {/* EDITAR: Botón WhatsApp */}
-            <a
+              <motion.div
+                animate={{ rotate: [0, 10, -10, 0] }}
+                transition={{ duration: 2, repeat: Infinity, repeatDelay: 3 }}
+              >
+                <Phone className="w-4 h-4 text-brand-red" />
+              </motion.div>
+              <span className="hidden xl:inline">+52 1 493 142 0507</span>
+            </motion.a>
+            
+            {/* EDITAR: Botón WhatsApp animado */}
+            <motion.a
               href="https://wa.me/5214931420507"
               target="_blank"
               rel="noopener noreferrer"
-              className="bg-brand-red text-white px-6 py-2.5 rounded-full font-medium hover:bg-brand-red/90 transition-all"
+              className="relative overflow-hidden bg-brand-red text-white px-6 py-2.5 rounded-full font-medium shadow-lg shadow-brand-red/30 flex items-center gap-2 group"
               data-testid="whatsapp-cta"
+              whileHover={{ scale: 1.05, boxShadow: "0 10px 30px rgba(220, 0, 0, 0.4)" }}
+              whileTap={{ scale: 0.95 }}
             >
-              WhatsApp
-            </a>
+              {/* Efecto de brillo */}
+              <motion.div
+                className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent"
+                initial={{ x: '-100%' }}
+                whileHover={{ x: '100%' }}
+                transition={{ duration: 0.6 }}
+              />
+              <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+              </svg>
+              <span>WhatsApp</span>
+            </motion.a>
           </div>
 
-          <button
+          {/* Botón menú móvil animado */}
+          <motion.button
             onClick={() => setIsOpen(!isOpen)}
-            className="md:hidden p-2 text-brand-blue"
+            className="lg:hidden p-2 text-brand-blue rounded-xl hover:bg-brand-light transition-colors"
             data-testid="mobile-menu-btn"
+            whileTap={{ scale: 0.9 }}
           >
-            {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-          </button>
+            <AnimatePresence mode="wait">
+              {isOpen ? (
+                <motion.div
+                  key="close"
+                  initial={{ rotate: -90, opacity: 0 }}
+                  animate={{ rotate: 0, opacity: 1 }}
+                  exit={{ rotate: 90, opacity: 0 }}
+                  transition={{ duration: 0.2 }}
+                >
+                  <X className="w-6 h-6" />
+                </motion.div>
+              ) : (
+                <motion.div
+                  key="menu"
+                  initial={{ rotate: 90, opacity: 0 }}
+                  animate={{ rotate: 0, opacity: 1 }}
+                  exit={{ rotate: -90, opacity: 0 }}
+                  transition={{ duration: 0.2 }}
+                >
+                  <Menu className="w-6 h-6" />
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </motion.button>
         </div>
 
-        {isOpen && (
-          <div className="md:hidden py-4 border-t border-gray-200" data-testid="mobile-menu">
-            {navLinks.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                onClick={() => setIsOpen(false)}
-                className="block py-3 text-sm font-medium text-gray-600 hover:text-brand-red"
-              >
-                {link.label}
-              </a>
-            ))}
-            <a
-              href="https://wa.me/5214931420507"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="block mt-4 bg-brand-red text-white px-6 py-3 rounded-full font-medium text-center"
+        {/* Menú móvil animado */}
+        <AnimatePresence>
+          {isOpen && (
+            <motion.div 
+              className="lg:hidden overflow-hidden"
+              initial={{ height: 0, opacity: 0 }}
+              animate={{ height: 'auto', opacity: 1 }}
+              exit={{ height: 0, opacity: 0 }}
+              transition={{ duration: 0.3 }}
+              data-testid="mobile-menu"
             >
-              Contactar por WhatsApp
-            </a>
-          </div>
-        )}
+              <div className="py-4 border-t border-gray-100">
+                {navLinks.map((link, index) => (
+                  <motion.a
+                    key={link.href}
+                    href={link.href}
+                    onClick={() => setIsOpen(false)}
+                    initial={{ x: -20, opacity: 0 }}
+                    animate={{ x: 0, opacity: 1 }}
+                    transition={{ delay: index * 0.05 }}
+                    className="flex items-center gap-3 py-3 px-2 text-sm font-medium text-gray-600 hover:text-brand-red hover:bg-brand-light rounded-xl transition-all"
+                  >
+                    <link.icon className="w-5 h-5 text-brand-red" />
+                    {link.label}
+                  </motion.a>
+                ))}
+                <motion.a
+                  href="https://wa.me/5214931420507"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  initial={{ y: 20, opacity: 0 }}
+                  animate={{ y: 0, opacity: 1 }}
+                  transition={{ delay: 0.3 }}
+                  className="flex items-center justify-center gap-2 mt-4 bg-brand-red text-white px-6 py-3 rounded-full font-medium shadow-lg"
+                >
+                  <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+                  </svg>
+                  Contactar por WhatsApp
+                </motion.a>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
-    </nav>
+    </motion.nav>
   );
 }
