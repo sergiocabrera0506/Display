@@ -110,7 +110,7 @@ export default function Navbar() {
               href="https://wa.me/5214931420507"
               target="_blank"
               rel="noopener noreferrer"
-              className="block mt-4 bg-primary text-primary-foreground px-6 py-3 rounded-full font-medium text-center"
+              className="block mt-4 bg-brand-red text-white px-6 py-3 rounded-full font-medium text-center"
             >
               Contactar por WhatsApp
             </a>
