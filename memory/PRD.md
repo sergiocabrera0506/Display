@@ -27,15 +27,17 @@ Migrar y mejorar el código del repositorio https://github.com/sergiocabrera0506
 - Diseño: Landing page responsiva
 
 ## Lo Implementado (Enero 2026)
-- [x] Hero section con CTA de WhatsApp
-- [x] Sección de 7 servicios con precios en MXN
+- [x] Hero section con CTA de WhatsApp (botón rojo)
+- [x] Sección de 7 servicios con precios en MXN (precios en rojo)
 - [x] Sección de accesorios con precios en MXN
 - [x] Galería de trabajos (6 items)
 - [x] Sección "Visítanos" con mapa de Google Maps
-- [x] Sección de testimonios/reseñas
+- [x] Sección de testimonios/reseñas (estrellas rojas)
+- [x] **Sección de Certificados de Técnicos** (pie de imagen rojo)
 - [x] Footer con redes sociales (Instagram, TikTok, Facebook, WhatsApp)
-- [x] Navbar responsivo con menú móvil
-- [x] Paleta de colores actualizada (#002455, #DC0000, blanco)
+- [x] Navbar responsivo con menú móvil (botón WhatsApp rojo)
+- [x] Paleta de colores: Azul #002455, Rojo #DC0000, Blanco
+- [x] Detalles rojos en toda la página
 - [x] Comentarios de documentación en el código
 
 ## Guía de Edición de Archivos
