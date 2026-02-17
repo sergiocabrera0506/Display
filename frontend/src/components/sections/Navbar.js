@@ -64,24 +64,23 @@ export default function Navbar() {
     >
       <div className="container mx-auto px-3 md:px-6">
         <div className="flex items-center justify-between h-14 md:h-16">
-          {/* Logo integrado con navegación */}
-          <div className="flex items-center gap-0 flex-1">
-            <motion.a 
-              href="/" 
-              className="flex items-center pr-4 lg:border-r lg:border-white/20" 
-              data-testid="logo"
-              whileHover={{ scale: 1.02 }}
-              whileTap={{ scale: 0.98 }}
-            >
-              <img 
-                src="/logo-display.png" 
-                alt="Display - Reparación de Celulares" 
-                className="h-8 md:h-10 w-auto object-contain"
-              />
-            </motion.a>
+          {/* Logo */}
+          <motion.a 
+            href="/" 
+            className="flex items-center" 
+            data-testid="logo"
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
+          >
+            <img 
+              src="/logo-display.png" 
+              alt="Display - Reparación de Celulares" 
+              className="h-8 md:h-10 w-auto object-contain"
+            />
+          </motion.a>
 
-            {/* Links de navegación unidos al logo */}
-            <div className="hidden lg:flex items-center gap-0 pl-4">
+          {/* Links de navegación - CENTRADOS en desktop, iconos en móvil */}
+          <div className="flex items-center gap-1 md:gap-0 lg:absolute lg:left-1/2 lg:-translate-x-1/2">
             {navLinks.map((link, index) => (
               <motion.a
                 key={link.href}
@@ -89,7 +88,7 @@ export default function Navbar() {
                 initial={{ opacity: 0, y: -20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: index * 0.1 }}
-                className={`relative px-3 py-2 text-sm font-medium transition-all duration-300 group flex items-center gap-1.5
+                className={`relative p-2 md:px-3 md:py-2 text-sm font-medium transition-all duration-300 group flex items-center gap-1.5
                   ${activeLink === link.href 
                     ? 'text-brand-red' 
                     : 'text-gray-300 hover:text-white'
@@ -97,14 +96,14 @@ export default function Navbar() {
                 data-testid={`nav-link-${link.label.toLowerCase()}`}
                 onMouseEnter={() => setActiveLink(link.href)}
               >
-                <link.icon className={`w-3.5 h-3.5 transition-all duration-300 ${
+                <link.icon className={`w-5 h-5 md:w-3.5 md:h-3.5 transition-all duration-300 ${
                   activeLink === link.href ? 'text-brand-red' : 'text-cyan-400 group-hover:text-cyan-300'
                 }`} />
-                <span>{link.label}</span>
+                <span className="hidden md:inline">{link.label}</span>
                 
-                {/* Línea inferior animada */}
+                {/* Línea inferior animada - solo en desktop */}
                 <motion.span
-                  className="absolute bottom-0 left-1/2 h-0.5 bg-brand-red rounded-full"
+                  className="absolute bottom-0 left-1/2 h-0.5 bg-brand-red rounded-full hidden md:block"
                   initial={{ width: 0, x: '-50%' }}
                   animate={{ width: activeLink === link.href ? '70%' : 0, x: '-50%' }}
                   transition={{ duration: 0.2 }}
@@ -112,9 +111,8 @@ export default function Navbar() {
               </motion.a>
             ))}
           </div>
-          </div>
 
-          {/* Contacto y CTA */}
+          {/* Contacto y CTA - solo desktop */}
           <div className="hidden lg:flex items-center gap-3">
             {/* EDITAR: Número de teléfono */}
             <motion.a
