@@ -17,37 +17,37 @@ import { ChevronRight, ShieldCheck, Zap, Star } from 'lucide-react';
 
 export default function Hero() {
   return (
-    <section className="relative min-h-screen flex items-center pt-20 overflow-hidden" data-testid="hero-section">
+    <section className="relative min-h-[85vh] md:min-h-screen flex items-center pt-16 md:pt-20 overflow-hidden" data-testid="hero-section">
       <div className="absolute top-0 right-0 w-1/2 h-full bg-brand-blue/5 -skew-x-12 transform origin-top-right -z-10" />
       <div className="absolute -top-24 -left-24 w-96 h-96 bg-brand-red/10 rounded-full blur-3xl -z-10" />
       
       <div className="container mx-auto px-4 md:px-6">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 md:gap-12 items-center">
           <motion.div
             initial={{ opacity: 0, x: -50 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.6 }}
-            className="flex flex-col gap-8"
+            className="flex flex-col gap-4 md:gap-8 text-center lg:text-left"
           >
             {/* EDITAR: Etiqueta superior */}
-            <div className="flex items-center gap-2 bg-brand-red/10 text-brand-red px-4 py-2 rounded-full w-fit">
-              <Star className="w-4 h-4 fill-current" />
-              <span className="text-sm font-bold tracking-wide uppercase">Líderes en Reparación Local</span>
+            <div className="flex items-center gap-2 bg-brand-red/10 text-brand-red px-3 py-1.5 md:px-4 md:py-2 rounded-full w-fit mx-auto lg:mx-0">
+              <Star className="w-3.5 h-3.5 md:w-4 md:h-4 fill-current" />
+              <span className="text-xs md:text-sm font-bold tracking-wide uppercase">Líderes en Reparación</span>
             </div>
             
             {/* EDITAR: Título principal */}
-            <h1 className="text-5xl md:text-7xl font-bold leading-[1.1] text-brand-blue" data-testid="hero-title">
+            <h1 className="text-4xl md:text-7xl font-bold leading-[1.1] text-brand-blue" data-testid="hero-title">
               Tu Celular, <br />
               <span className="text-brand-red">Como Nuevo</span> <br />
               en Minutos.
             </h1>
             
             {/* EDITAR: Descripción */}
-            <p className="text-xl text-gray-600 max-w-lg leading-relaxed" data-testid="hero-description">
-              En <span className="font-bold text-brand-blue">Display</span>, resucitamos tu smartphone con piezas premium y técnicos certificados. Pantallas, baterías y más.
+            <p className="text-base md:text-xl text-gray-600 max-w-lg leading-relaxed mx-auto lg:mx-0" data-testid="hero-description">
+              En <span className="font-bold text-brand-blue">Display</span>, resucitamos tu smartphone con piezas premium y técnicos certificados.
             </p>
             
-            <div className="flex flex-col sm:flex-row gap-4">
+            <div className="flex flex-col sm:flex-row gap-3 md:gap-4 justify-center lg:justify-start">
               {/* EDITAR: Botón WhatsApp con animación especial */}
               <a
                 href="https://wa.me/5214931420507"
@@ -67,7 +67,7 @@ export default function Hero() {
               </a>
               <a
                 href="#servicios"
-                className="bg-brand-light text-brand-blue px-8 py-4 rounded-2xl font-bold text-lg border-2 border-brand-blue/20 hover:border-brand-blue/40 transition-all flex items-center justify-center gap-2"
+                className="bg-brand-light text-brand-blue px-6 py-3 md:px-8 md:py-4 rounded-2xl font-bold text-base md:text-lg border-2 border-brand-blue/20 hover:border-brand-blue/40 transition-all flex items-center justify-center gap-2"
                 data-testid="hero-services-btn"
               >
                 Ver Servicios
@@ -75,23 +75,23 @@ export default function Hero() {
               </a>
             </div>
             
-            <div className="flex items-center gap-8 pt-4">
-              <div className="flex items-center gap-3">
-                <div className="w-12 h-12 rounded-full bg-brand-red/10 flex items-center justify-center">
-                  <ShieldCheck className="text-brand-red w-6 h-6" />
+            <div className="flex items-center justify-center lg:justify-start gap-4 md:gap-8 pt-2 md:pt-4">
+              <div className="flex items-center gap-2 md:gap-3">
+                <div className="w-10 h-10 md:w-12 md:h-12 rounded-full bg-brand-red/10 flex items-center justify-center">
+                  <ShieldCheck className="text-brand-red w-5 h-5 md:w-6 md:h-6" />
                 </div>
-                <div>
-                  <p className="text-sm font-bold text-brand-blue">Piezas Premium</p>
-                  <p className="text-xs text-gray-500">Originales y Grado A</p>
+                <div className="text-left">
+                  <p className="text-xs md:text-sm font-bold text-brand-blue">Piezas Premium</p>
+                  <p className="text-[10px] md:text-xs text-gray-500">Originales</p>
                 </div>
               </div>
-              <div className="flex items-center gap-3">
-                <div className="w-12 h-12 rounded-full bg-brand-blue/10 flex items-center justify-center">
-                  <Zap className="text-brand-blue w-6 h-6" />
+              <div className="flex items-center gap-2 md:gap-3">
+                <div className="w-10 h-10 md:w-12 md:h-12 rounded-full bg-brand-blue/10 flex items-center justify-center">
+                  <Zap className="text-brand-blue w-5 h-5 md:w-6 md:h-6" />
                 </div>
-                <div>
-                  <p className="text-sm font-bold text-brand-blue">Servicio Express</p>
-                  <p className="text-xs text-gray-500">Mismo día</p>
+                <div className="text-left">
+                  <p className="text-xs md:text-sm font-bold text-brand-blue">Express</p>
+                  <p className="text-[10px] md:text-xs text-gray-500">Mismo día</p>
                 </div>
               </div>
             </div>
@@ -101,7 +101,7 @@ export default function Hero() {
             initial={{ opacity: 0, scale: 0.8 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.8, delay: 0.2 }}
-            className="relative"
+            className="relative hidden md:block"
           >
             <div className="relative z-10 w-full aspect-square max-w-xl mx-auto">
               <img
