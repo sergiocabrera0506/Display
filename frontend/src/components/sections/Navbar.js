@@ -1,0 +1,106 @@
+import { useState, useEffect } from 'react';
+import { Menu, X, Phone, Smartphone } from 'lucide-react';
+
+export default function Navbar() {
+  const [isOpen, setIsOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 50);
+    };
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  const navLinks = [
+    { href: '#servicios', label: 'Servicios' },
+    { href: '#accesorios', label: 'Accesorios' },
+    { href: '#galeria', label: 'Galería' },
+    { href: '#resenas', label: 'Reseñas' },
+  ];
+
+  return (
+    <nav 
+      data-testid="navbar"
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+        scrolled ? 'bg-background/95 backdrop-blur-lg shadow-lg' : 'bg-transparent'
+      }`}
+    >
+      <div className="container mx-auto px-4 md:px-6">
+        <div className="flex items-center justify-between h-20">
+          <a href="/" className="flex items-center gap-2" data-testid="logo">
+            <div className="w-10 h-10 bg-primary rounded-xl flex items-center justify-center">
+              <Smartphone className="w-6 h-6 text-primary-foreground" />
+            </div>
+            <span className="text-2xl font-bold tracking-tight">Display</span>
+          </a>
+
+          <div className="hidden md:flex items-center gap-8">
+            {navLinks.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
+                data-testid={`nav-link-${link.label.toLowerCase()}`}
+              >
+                {link.label}
+              </a>
+            ))}
+          </div>
+
+          <div className="hidden md:flex items-center gap-4">
+            <a
+              href="tel:+5214931420507"
+              className="flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-foreground"
+              data-testid="phone-link"
+            >
+              <Phone className="w-4 h-4" />
+              +52 1 493 142 0507
+            </a>
+            <a
+              href="https://wa.me/5214931420507"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="bg-primary text-primary-foreground px-6 py-2.5 rounded-full font-medium hover:opacity-90 transition-opacity"
+              data-testid="whatsapp-cta"
+            >
+              WhatsApp
+            </a>
+          </div>
+
+          <button
+            onClick={() => setIsOpen(!isOpen)}
+            className="md:hidden p-2"
+            data-testid="mobile-menu-btn"
+          >
+            {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+          </button>
+        </div>
+
+        {isOpen && (
+          <div className="md:hidden py-4 border-t border-border" data-testid="mobile-menu">
+            {navLinks.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                onClick={() => setIsOpen(false)}
+                className="block py-3 text-sm font-medium text-muted-foreground hover:text-foreground"
+              >
+                {link.label}
+              </a>
+            ))}
+            <a
+              href="https://wa.me/5214931420507"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="block mt-4 bg-primary text-primary-foreground px-6 py-3 rounded-full font-medium text-center"
+            >
+              Contactar por WhatsApp
+            </a>
+          </div>
+        )}
+      </div>
+    </nav>
+  );
+}
