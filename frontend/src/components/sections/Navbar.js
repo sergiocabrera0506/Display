@@ -73,11 +73,12 @@ export default function Navbar() {
               <Phone className="w-4 h-4 text-brand-red" />
               +52 1 493 142 0507
             </a>
+            {/* EDITAR: Botón WhatsApp */}
             <a
               href="https://wa.me/5214931420507"
               target="_blank"
               rel="noopener noreferrer"
-              className="bg-primary text-primary-foreground px-6 py-2.5 rounded-full font-medium hover:opacity-90 transition-opacity"
+              className="bg-brand-red text-white px-6 py-2.5 rounded-full font-medium hover:bg-brand-red/90 transition-all"
               data-testid="whatsapp-cta"
             >
               WhatsApp
@@ -86,7 +87,7 @@ export default function Navbar() {
 
           <button
             onClick={() => setIsOpen(!isOpen)}
-            className="md:hidden p-2"
+            className="md:hidden p-2 text-brand-blue"
             data-testid="mobile-menu-btn"
           >
             {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -94,13 +95,13 @@ export default function Navbar() {
         </div>
 
         {isOpen && (
-          <div className="md:hidden py-4 border-t border-border" data-testid="mobile-menu">
+          <div className="md:hidden py-4 border-t border-gray-200" data-testid="mobile-menu">
             {navLinks.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
                 onClick={() => setIsOpen(false)}
-                className="block py-3 text-sm font-medium text-muted-foreground hover:text-foreground"
+                className="block py-3 text-sm font-medium text-gray-600 hover:text-brand-red"
               >
                 {link.label}
               </a>
