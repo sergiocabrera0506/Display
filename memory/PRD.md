@@ -55,6 +55,11 @@ Migrar y mejorar el código del repositorio https://github.com/sergiocabrera0506
 - Coordenadas: Líneas 20-22 (LAT, LNG)
 - Horario: Línea 58
 
+### Certificados de Técnicos
+- Archivo: `/app/frontend/src/components/sections/Certificates.js`
+- Lista de técnicos: Líneas 25-55
+- Color del pie de imagen: Línea 105 (bg-brand-red)
+
 ### Redes Sociales
 - Archivo: `/app/frontend/src/components/sections/Footer.js`
 - Instagram: Línea 81
