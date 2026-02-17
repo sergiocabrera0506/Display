@@ -62,13 +62,13 @@ export default function Navbar() {
           : 'bg-[#0a1628]'
       }`}
     >
-      <div className="container mx-auto px-4 md:px-6">
-        <div className="flex items-center h-16">
+      <div className="container mx-auto px-3 md:px-6">
+        <div className="flex items-center justify-between h-14 md:h-16">
           {/* Logo integrado con navegación */}
           <div className="flex items-center gap-0 flex-1">
             <motion.a 
               href="/" 
-              className="flex items-center pr-4 border-r border-white/20" 
+              className="flex items-center pr-4 lg:border-r lg:border-white/20" 
               data-testid="logo"
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
@@ -76,7 +76,7 @@ export default function Navbar() {
               <img 
                 src="/logo-display.png" 
                 alt="Display - Reparación de Celulares" 
-                className="h-10 w-auto object-contain"
+                className="h-8 md:h-10 w-auto object-contain"
               />
             </motion.a>
 
